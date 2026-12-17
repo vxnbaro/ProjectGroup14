@@ -38,4 +38,18 @@ Kết quả mong đợi gồm ba dòng PASS cho cấu trúc và Git, SHA-256 và
 | etl, olap, powerbi | Dự án tích hợp, mô hình phân tích và báo cáo |
 | docs, reports | Kế hoạch, quyết định và kết quả đối soát |
 
-Xem [lộ trình](docs/lo-trinh.md), [môi trường và tiêu chí nghiệm thu](docs/P00.md) và [12 câu hỏi nghiệp vụ, công thức và số liệu đối soát P01](docs/P01.md). Bước tiếp theo là P02, xác minh nguồn, độ phủ và chất lượng của 24 cột.
+Xem [lộ trình](docs/lo-trinh.md), [môi trường và tiêu chí nghiệm thu](docs/P00.md) và [12 câu hỏi nghiệp vụ, công thức và số liệu đối soát P01](docs/P01.md).
+
+## P02 • Khảo sát bản dữ liệu nhận được
+
+[Kết quả, giới hạn và đề xuất cho ETL](docs/P02.md) · [Từ điển MySQL](docs/P02-dictionary.md) · [Thống kê JSON](reports/P02.json)
+
+Từ thư mục gốc, dùng môi trường P00 với Python 3.12. Chạy lần lượt để tái tạo báo cáo, đối soát độc lập và kiểm tra ngoại lệ. Hai bước đầu quét toàn bộ tệp và cần đủ bộ nhớ cho bảng đếm. Không cần kết nối MySQL.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/profile_p02.py
+.\.venv\Scripts\python.exe scripts/verify_p02.py
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Chỉ chạy trên bản khớp SHA-256 của P00. Báo cáo lưu thống kê tổng hợp. Nguồn phát hành và độ phủ 2011 chưa xác minh. Chưa thực hiện P03.

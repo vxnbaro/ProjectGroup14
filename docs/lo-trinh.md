@@ -17,7 +17,7 @@ Với file `Vehicle.csv` hiện có, chúng ta sẽ triển khai theo quy trình
 |---|---|---|---|
 | P00 | Khởi tạo dự án | Cấu trúc thư mục, môi trường | ✅ |
 | P01 | Business Understanding | [Phân tích yêu cầu nghiệp vụ](P01.md) | ✅ |
-| P02 | Data Understanding | Data Dictionary, Data Profiling | 🟡 |
+| P02 | Data Understanding | [Từ điển, profiling và giới hạn nguồn](P02.md) | ✅ |
 | P03 | Data Cleaning | Dữ liệu được làm sạch | ⬜ |
 | P04 | Dimensional Modeling | Star Schema, Fact, Dimension | ⬜ |
 | P05 | Data Warehouse Implementation | Database, bảng, khóa, ràng buộc | ⬜ |
@@ -122,7 +122,7 @@ Chúng ta cần xác minh điều này trước khi thiết kế Fact Table và 
 
 # 7. Công việc cần làm ngay
 
-P00 và P01 đã hoàn thành. Tiếp theo, xác minh dữ liệu ở P02 trước khi làm sạch.
+Đã hoàn thành khảo sát P02. Các giới hạn nguồn được ghi trong báo cáo. P03 chưa triển khai.
 
 ### P00 — Project Initialization
 
@@ -149,15 +149,17 @@ P00 và P01 đã hoàn thành. Tiếp theo, xác minh dữ liệu ở P02 trư�
 
 ### P02 — Data Understanding
 
-- [ ] Xác minh nguồn gốc dataset.
-- [ ] Xác minh tính đầy đủ của dataset.
-- [ ] Xây dựng Data Dictionary cho 24 cột.
-- [ ] Kiểm tra Missing Values.
-- [ ] Kiểm tra Duplicate Values.
-- [ ] Kiểm tra Outliers.
-- [ ] Kiểm tra tính nhất quán.
-- [ ] Xác định Grain của dữ liệu.
-- [ ] Xây dựng báo cáo chất lượng dữ liệu.
+[Báo cáo](P02.md) · [Từ điển](P02-dictionary.md) · [Số liệu](../reports/P02.json)
+
+- [x] Kiểm tra nguồn gốc. Xác nhận kênh nhận, chưa xác định bản phát hành gốc.
+- [x] Kiểm tra độ đầy đủ. Xác nhận cấu trúc bản nhận, chưa có tổng đối chứng từng năm.
+- [x] Xây dựng Data Dictionary cho 24 cột.
+- [x] Kiểm tra Missing Values.
+- [x] Kiểm tra Duplicate Values.
+- [x] Kiểm tra Outliers.
+- [x] Kiểm tra tính nhất quán.
+- [x] Xác định Grain của dữ liệu.
+- [x] Xây dựng báo cáo chất lượng dữ liệu.
 
 ---
 
