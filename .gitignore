@@ -16,6 +16,8 @@ __pycache__/
 *.ldf
 *.abf
 *.pbix
+**/.pbi/
+**/*.pbip.user
 *.user
 .vs/
 bin/

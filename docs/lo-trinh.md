@@ -23,7 +23,7 @@ Với file `Vehicle.csv` hiện có, chúng ta sẽ triển khai theo quy trình
 | P05 | Data Warehouse Implementation | [Schema MySQL, bảng, khóa và ràng buộc](P05.md) | ✅ |
 | P06 | ETL | [Trích xuất, biến đổi, nạp và đối soát](P06.md) | ✅ |
 | P07 | OLAP | [Truy vấn tổng hợp, measures và phân cấp](P07.md) | ✅ |
-| P08 | Data Visualization | Dashboard Power BI | ⬜ |
+| P08 | Data Visualization | [Dashboard Power BI Desktop](P08.md) | ✅ |
 | P09 | Testing & Validation | Kiểm thử và đối soát dữ liệu | ⬜ |
 | P10 | Documentation | Báo cáo, slide, hướng dẫn demo | ⬜ |
 
@@ -122,7 +122,7 @@ P04 giới hạn phép đếm ở lượt phương tiện. Muốn bổ sung ch�
 
 # 7. Công việc cần làm ngay
 
-Đã nghiệm thu P07 trên MySQL84 ở cổng 3306. [Báo cáo đối soát](../reports/P07.json) ghi nhận đủ 12 KPI khớp nguồn. P08 chưa triển khai.
+Đã nghiệm thu P08 trên Power BI Desktop. [Báo cáo DAX](../reports/P08.json) ghi nhận đủ 12 KPI khớp P07. P09 chưa triển khai.
 
 ### P00 — Project Initialization
 
@@ -205,6 +205,14 @@ P04 giới hạn phép đếm ở lượt phương tiện. Muốn bổ sung ch�
 - [x] Triển khai ROLAP với số lượt, mẫu số, tỷ trọng, xếp hạng và chênh lệch năm.
 - [x] So tổng và tám năm với staging, kiểm tra phân cấp hãng và mẫu xe.
 - [x] Đối soát 12 KPI với CSV trên MySQL thật và thử năm kịch bản lọc.
+
+### P08 — Data Visualization
+
+[Dashboard và hướng dẫn](P08.md) · [Mô hình Power BI](../powerbi/Traffic.pbip) · [Nghiệm thu](../reports/P08.json)
+
+- [x] Xây ba trang báo cáo, 12 biểu đồ và bảng phân tích, bộ lọc và thẻ tổng.
+- [x] Kiểm tra Refresh từ bản xuất MySQL và thử bộ lọc trên Power BI Desktop.
+- [x] Đối soát 929 nhóm, 12 mốc KPI và năm kịch bản lọc với P07.
 
 ---
 

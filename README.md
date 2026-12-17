@@ -107,3 +107,9 @@ Kiểm tra toàn lô ngoại tuyến bằng `.\.venv\Scripts\python.exe -m etl -
 [Hướng dẫn lọc và phân cấp](docs/P07.md) · [Truy vấn ROLAP](olap/p07.sql) · [Kết quả MySQL 3306](reports/P07.json)
 
 Chạy `.\.venv\Scripts\python.exe scripts/verify_p07.py` để so BQ01–BQ12 với `Vehicle.csv`. Trên toàn kho, 24.711 dòng kết quả khớp dữ liệu nguồn, gồm chi tiết từng mẫu xe trong phạm vi hãng.
+
+## P08 • Dashboard Power BI Desktop
+
+[Hướng dẫn ba trang](docs/P08.md) · [Dự án nguồn](powerbi/Traffic.pbip) · [Đối soát DAX](reports/P08.json)
+
+Chạy `.\.venv\Scripts\python.exe scripts/refresh_p08.py` để lấy dữ liệu MySQL, mở `data/processed/P08/Traffic.pbip` và chọn **Refresh**. Giữ báo cáo mở rồi chạy `.\.venv\Scripts\python.exe scripts/verify_p08.py` để đối chiếu 12 KPI với P07.

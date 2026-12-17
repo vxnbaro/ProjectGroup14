@@ -1,0 +1,607 @@
+{
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "expressions": [
+      {
+        "name": "ThuMuc",
+        "kind": "m",
+        "expression": "\"\""
+      }
+    ],
+    "tables": [
+      {
+        "name": "Year",
+        "columns": [
+          {
+            "name": "year_key",
+            "sourceColumn": "year_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Nam",
+            "sourceColumn": "Nam",
+            "dataType": "int64",
+            "isHidden": false,
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Year",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Data = if ThuMuc = \"\" then MySQL.Database(\"127.0.0.1:3306\", \"projectgroup14_dw\", [Query=\"SELECT year_key AS year_key, year AS Nam FROM projectgroup14_dw.Dim_Year\"])",
+                "        else Table.PromoteHeaders(Csv.Document(File.Contents(ThuMuc & \"\\Year.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv])),",
+                "    Typed = Table.TransformColumnTypes(Data, {{\"year_key\", Int64.Type}, {\"Nam\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "P08Query",
+            "value": "SELECT year_key AS year_key, year AS Nam FROM projectgroup14_dw.Dim_Year"
+          }
+        ]
+      },
+      {
+        "name": "Driver",
+        "columns": [
+          {
+            "name": "driver_key",
+            "sourceColumn": "driver_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TuoiLai",
+            "sourceColumn": "TuoiLai",
+            "dataType": "string",
+            "isHidden": false,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Gioi",
+            "sourceColumn": "Gioi",
+            "dataType": "string",
+            "isHidden": false,
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Driver",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Data = if ThuMuc = \"\" then MySQL.Database(\"127.0.0.1:3306\", \"projectgroup14_dw\", [Query=\"SELECT driver_key AS driver_key, COALESCE(age_band_of_driver,'Chưa rõ') AS TuoiLai, COALESCE(sex_of_driver,'Chưa rõ') AS Gioi FROM projectgroup14_dw.Dim_Driver\"])",
+                "        else Table.PromoteHeaders(Csv.Document(File.Contents(ThuMuc & \"\\Driver.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv])),",
+                "    Typed = Table.TransformColumnTypes(Data, {{\"driver_key\", Int64.Type}, {\"TuoiLai\", type text}, {\"Gioi\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "P08Query",
+            "value": "SELECT driver_key AS driver_key, COALESCE(age_band_of_driver,'Chưa rõ') AS TuoiLai, COALESCE(sex_of_driver,'Chưa rõ') AS Gioi FROM projectgroup14_dw.Dim_Driver"
+          }
+        ]
+      },
+      {
+        "name": "Vehicle",
+        "columns": [
+          {
+            "name": "vehicle_key",
+            "sourceColumn": "vehicle_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Loai",
+            "sourceColumn": "Loai",
+            "dataType": "string",
+            "isHidden": false,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Hang",
+            "sourceColumn": "Hang",
+            "dataType": "string",
+            "isHidden": false,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Mau",
+            "sourceColumn": "Mau",
+            "dataType": "string",
+            "isHidden": false,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DungTich",
+            "sourceColumn": "DungTich",
+            "dataType": "string",
+            "isHidden": false,
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Vehicle",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Data = if ThuMuc = \"\" then MySQL.Database(\"127.0.0.1:3306\", \"projectgroup14_dw\", [Query=\"SELECT vehicle_key AS vehicle_key, COALESCE(vehicle_type,'Chưa rõ') AS Loai, COALESCE(make,'Chưa rõ') AS Hang, COALESCE(model,'Chưa rõ') AS Mau, CASE WHEN engine_cc IS NULL THEN 'Chưa rõ' WHEN engine_cc <= 1000 THEN '1-1000' WHEN engine_cc <= 2000 THEN '1001-2000' ELSE '2001+' END AS DungTich FROM projectgroup14_dw.Dim_Vehicle\"])",
+                "        else Table.PromoteHeaders(Csv.Document(File.Contents(ThuMuc & \"\\Vehicle.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv])),",
+                "    Typed = Table.TransformColumnTypes(Data, {{\"vehicle_key\", Int64.Type}, {\"Loai\", type text}, {\"Hang\", type text}, {\"Mau\", type text}, {\"DungTich\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "P08Query",
+            "value": "SELECT vehicle_key AS vehicle_key, COALESCE(vehicle_type,'Chưa rõ') AS Loai, COALESCE(make,'Chưa rõ') AS Hang, COALESCE(model,'Chưa rõ') AS Mau, CASE WHEN engine_cc IS NULL THEN 'Chưa rõ' WHEN engine_cc <= 1000 THEN '1-1000' WHEN engine_cc <= 2000 THEN '1001-2000' ELSE '2001+' END AS DungTich FROM projectgroup14_dw.Dim_Vehicle"
+          }
+        ]
+      },
+      {
+        "name": "Journey",
+        "columns": [
+          {
+            "name": "journey_key",
+            "sourceColumn": "journey_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MucDich",
+            "sourceColumn": "MucDich",
+            "dataType": "string",
+            "isHidden": false,
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Journey",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Data = if ThuMuc = \"\" then MySQL.Database(\"127.0.0.1:3306\", \"projectgroup14_dw\", [Query=\"SELECT journey_key AS journey_key, COALESCE(journey_purpose_of_driver,'Chưa rõ') AS MucDich FROM projectgroup14_dw.Dim_Journey\"])",
+                "        else Table.PromoteHeaders(Csv.Document(File.Contents(ThuMuc & \"\\Journey.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv])),",
+                "    Typed = Table.TransformColumnTypes(Data, {{\"journey_key\", Int64.Type}, {\"MucDich\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "P08Query",
+            "value": "SELECT journey_key AS journey_key, COALESCE(journey_purpose_of_driver,'Chưa rõ') AS MucDich FROM projectgroup14_dw.Dim_Journey"
+          }
+        ]
+      },
+      {
+        "name": "Collision",
+        "columns": [
+          {
+            "name": "collision_key",
+            "sourceColumn": "collision_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TrangThai",
+            "sourceColumn": "TrangThai",
+            "dataType": "string",
+            "isHidden": false,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Diem",
+            "sourceColumn": "Diem",
+            "dataType": "string",
+            "isHidden": false,
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Collision",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Data = if ThuMuc = \"\" then MySQL.Database(\"127.0.0.1:3306\", \"projectgroup14_dw\", [Query=\"SELECT collision_key AS collision_key, COALESCE(skidding_and_overturning,'Chưa rõ') AS TrangThai, COALESCE(first_point_of_impact,'Chưa rõ') AS Diem FROM projectgroup14_dw.Dim_Collision\"])",
+                "        else Table.PromoteHeaders(Csv.Document(File.Contents(ThuMuc & \"\\Collision.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv])),",
+                "    Typed = Table.TransformColumnTypes(Data, {{\"collision_key\", Int64.Type}, {\"TrangThai\", type text}, {\"Diem\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "P08Query",
+            "value": "SELECT collision_key AS collision_key, COALESCE(skidding_and_overturning,'Chưa rõ') AS TrangThai, COALESCE(first_point_of_impact,'Chưa rõ') AS Diem FROM projectgroup14_dw.Dim_Collision"
+          }
+        ]
+      },
+      {
+        "name": "Manoeuvre",
+        "columns": [
+          {
+            "name": "manoeuvre_key",
+            "sourceColumn": "manoeuvre_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ThaoTac",
+            "sourceColumn": "ThaoTac",
+            "dataType": "string",
+            "isHidden": false,
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Manoeuvre",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Data = if ThuMuc = \"\" then MySQL.Database(\"127.0.0.1:3306\", \"projectgroup14_dw\", [Query=\"SELECT manoeuvre_key AS manoeuvre_key, COALESCE(vehicle_manoeuvre,'Chưa rõ') AS ThaoTac FROM projectgroup14_dw.Dim_Manoeuvre\"])",
+                "        else Table.PromoteHeaders(Csv.Document(File.Contents(ThuMuc & \"\\Manoeuvre.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv])),",
+                "    Typed = Table.TransformColumnTypes(Data, {{\"manoeuvre_key\", Int64.Type}, {\"ThaoTac\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "P08Query",
+            "value": "SELECT manoeuvre_key AS manoeuvre_key, COALESCE(vehicle_manoeuvre,'Chưa rõ') AS ThaoTac FROM projectgroup14_dw.Dim_Manoeuvre"
+          }
+        ]
+      },
+      {
+        "name": "Junction",
+        "columns": [
+          {
+            "name": "junction_key",
+            "sourceColumn": "junction_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ViTri",
+            "sourceColumn": "ViTri",
+            "dataType": "string",
+            "isHidden": false,
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Junction",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Data = if ThuMuc = \"\" then MySQL.Database(\"127.0.0.1:3306\", \"projectgroup14_dw\", [Query=\"SELECT junction_key AS junction_key, COALESCE(junction_location,'Chưa rõ') AS ViTri FROM projectgroup14_dw.Dim_Junction\"])",
+                "        else Table.PromoteHeaders(Csv.Document(File.Contents(ThuMuc & \"\\Junction.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv])),",
+                "    Typed = Table.TransformColumnTypes(Data, {{\"junction_key\", Int64.Type}, {\"ViTri\", type text}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "P08Query",
+            "value": "SELECT junction_key AS junction_key, COALESCE(junction_location,'Chưa rõ') AS ViTri FROM projectgroup14_dw.Dim_Junction"
+          }
+        ]
+      },
+      {
+        "name": "Luot",
+        "columns": [
+          {
+            "name": "year_key",
+            "sourceColumn": "year_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "driver_key",
+            "sourceColumn": "driver_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "vehicle_key",
+            "sourceColumn": "vehicle_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "journey_key",
+            "sourceColumn": "journey_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "collision_key",
+            "sourceColumn": "collision_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "manoeuvre_key",
+            "sourceColumn": "manoeuvre_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "junction_key",
+            "sourceColumn": "junction_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TuoiXe",
+            "sourceColumn": "TuoiXe",
+            "dataType": "int64",
+            "isHidden": false,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "So",
+            "sourceColumn": "So",
+            "dataType": "int64",
+            "isHidden": true,
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Luot",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Data = if ThuMuc = \"\" then MySQL.Database(\"127.0.0.1:3306\", \"projectgroup14_dw\", [Query=\"SELECT year_key AS year_key, driver_key AS driver_key, vehicle_key AS vehicle_key, journey_key AS journey_key, collision_key AS collision_key, manoeuvre_key AS manoeuvre_key, junction_key AS junction_key, age_of_vehicle AS TuoiXe, involvement_count AS So FROM projectgroup14_dw.Fact_Vehicle_Involvement\"])",
+                "        else Table.PromoteHeaders(Csv.Document(File.Contents(ThuMuc & \"\\Luot.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv])),",
+                "    Typed = Table.TransformColumnTypes(Data, {{\"year_key\", Int64.Type}, {\"driver_key\", Int64.Type}, {\"vehicle_key\", Int64.Type}, {\"journey_key\", Int64.Type}, {\"collision_key\", Int64.Type}, {\"manoeuvre_key\", Int64.Type}, {\"junction_key\", Int64.Type}, {\"TuoiXe\", Int64.Type}, {\"So\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "P08Query",
+            "value": "SELECT year_key AS year_key, driver_key AS driver_key, vehicle_key AS vehicle_key, journey_key AS journey_key, collision_key AS collision_key, manoeuvre_key AS manoeuvre_key, junction_key AS junction_key, age_of_vehicle AS TuoiXe, involvement_count AS So FROM projectgroup14_dw.Fact_Vehicle_Involvement"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Lượt",
+            "expression": "SUM(Luot[So])",
+            "formatString": "#,0;-#,0;0"
+          },
+          {
+            "name": "Tổng lượt",
+            "expression": "COALESCE([Lượt], 0)",
+            "formatString": "#,0;-#,0;0"
+          },
+          {
+            "name": "Chênh lệch",
+            "expression": "VAR Y = SELECTEDVALUE('Year'[Nam])\nVAR PriorN = CALCULATE([Lượt], FILTER(ALLSELECTED('Year'[Nam]), 'Year'[Nam] = Y - 1))\nRETURN IF(NOT ISBLANK(PriorN) && NOT ISBLANK([Lượt]), [Lượt] - PriorN)",
+            "formatString": "#,0;-#,0;0"
+          },
+          {
+            "name": "Va chạm",
+            "expression": "CALCULATE([Lượt], KEEPFILTERS(Collision[Diem] IN {\"Front\",\"Back\",\"Offside\",\"Nearside\"}))",
+            "formatString": "#,0;-#,0;0"
+          },
+          {
+            "name": "Có trạng thái",
+            "expression": "CALCULATE([Lượt], KEEPFILTERS(Collision[TrangThai] IN {\"None\",\"Skidded\",\"Skidded and overturned\",\"Overturned\",\"Jackknifed\",\"Jackknifed and overturned\"}))",
+            "formatString": "#,0;-#,0;0"
+          },
+          {
+            "name": "Trượt",
+            "expression": "CALCULATE([Lượt], KEEPFILTERS(Collision[TrangThai] IN {\"Skidded\",\"Skidded and overturned\"}))",
+            "formatString": "#,0;-#,0;0"
+          },
+          {
+            "name": "Tỷ lệ trượt",
+            "expression": "IF(SELECTEDVALUE(Vehicle[DungTich]) <> \"Chưa rõ\", DIVIDE([Trượt], [Có trạng thái]))",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "BQ02 %",
+            "expression": "DIVIDE([Lượt], CALCULATE([Lượt], ALLSELECTED(Driver[TuoiLai])))",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "BQ02 hạng",
+            "expression": "VAR Labels = FILTER(ALLSELECTED(Driver[TuoiLai]), NOT (Driver[TuoiLai] IN {\"Chưa rõ\"}))\nRETURN IF(ISINSCOPE(Driver[TuoiLai]) && NOT ISBLANK([Lượt]) && NOT (SELECTEDVALUE(Driver[TuoiLai]) IN {\"Chưa rõ\"}), RANKX(Labels, [Lượt], , DESC, SKIP))",
+            "formatString": "#,0;-#,0;0"
+          },
+          {
+            "name": "BQ03 %",
+            "expression": "DIVIDE([Lượt], CALCULATE([Lượt], ALLSELECTED(Driver[Gioi])))",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "BQ04 %",
+            "expression": "DIVIDE([Lượt], CALCULATE([Lượt], ALLSELECTED(Vehicle[Loai])))",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "BQ04 hạng",
+            "expression": "VAR Labels = FILTER(ALLSELECTED(Vehicle[Loai]), NOT (Vehicle[Loai] IN {\"Chưa rõ\",\"106\",\"108\",\"109\"}))\nRETURN IF(ISINSCOPE(Vehicle[Loai]) && NOT ISBLANK([Lượt]) && NOT (SELECTEDVALUE(Vehicle[Loai]) IN {\"Chưa rõ\",\"106\",\"108\",\"109\"}), RANKX(Labels, [Lượt], , DESC, SKIP))",
+            "formatString": "#,0;-#,0;0"
+          },
+          {
+            "name": "BQ05 %",
+            "expression": "DIVIDE([Lượt], CALCULATE([Lượt], ALLSELECTED(Vehicle[Hang])))",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "BQ05 hạng",
+            "expression": "VAR Labels = FILTER(ALLSELECTED(Vehicle[Hang]), NOT (Vehicle[Hang] IN {\"Chưa rõ\"}))\nRETURN IF(ISINSCOPE(Vehicle[Hang]) && NOT ISBLANK([Lượt]) && NOT (SELECTEDVALUE(Vehicle[Hang]) IN {\"Chưa rõ\"}), RANKX(Labels, [Lượt], , DESC, SKIP))",
+            "formatString": "#,0;-#,0;0"
+          },
+          {
+            "name": "BQ06 %",
+            "expression": "DIVIDE([Lượt], CALCULATE([Lượt], ALLSELECTED(Luot[TuoiXe])))",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "BQ08 %",
+            "expression": "DIVIDE([Va chạm], CALCULATE([Va chạm], ALLSELECTED(Manoeuvre[ThaoTac])))",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "BQ08 hạng",
+            "expression": "VAR Labels = FILTER(ALLSELECTED(Manoeuvre[ThaoTac]), NOT (Manoeuvre[ThaoTac] IN {\"Chưa rõ\"}))\nRETURN IF(ISINSCOPE(Manoeuvre[ThaoTac]) && NOT ISBLANK([Va chạm]) && NOT (SELECTEDVALUE(Manoeuvre[ThaoTac]) IN {\"Chưa rõ\"}), RANKX(Labels, [Va chạm], , DESC, SKIP))",
+            "formatString": "#,0;-#,0;0"
+          },
+          {
+            "name": "BQ09 %",
+            "expression": "DIVIDE([Va chạm], CALCULATE([Va chạm], ALLSELECTED(Collision[Diem])))",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "BQ09 hạng",
+            "expression": "VAR Labels = FILTER(ALLSELECTED(Collision[Diem]), NOT (Collision[Diem] IN {\"Chưa rõ\"}))\nRETURN IF(ISINSCOPE(Collision[Diem]) && NOT ISBLANK([Va chạm]) && NOT (SELECTEDVALUE(Collision[Diem]) IN {\"Chưa rõ\"}), RANKX(Labels, [Va chạm], , DESC, SKIP))",
+            "formatString": "#,0;-#,0;0"
+          },
+          {
+            "name": "BQ10 %",
+            "expression": "DIVIDE([Lượt], CALCULATE([Lượt], ALLSELECTED(Collision[TrangThai])))",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "BQ11 %",
+            "expression": "DIVIDE([Lượt], CALCULATE([Lượt], ALLSELECTED(Journey[MucDich])))",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "BQ12 %",
+            "expression": "DIVIDE([Lượt], CALCULATE([Lượt], ALLSELECTED(Manoeuvre[ThaoTac])))",
+            "formatString": "0.00%"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "Luot_Year",
+        "fromTable": "Luot",
+        "fromColumn": "year_key",
+        "toTable": "Year",
+        "toColumn": "year_key",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Luot_Driver",
+        "fromTable": "Luot",
+        "fromColumn": "driver_key",
+        "toTable": "Driver",
+        "toColumn": "driver_key",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Luot_Vehicle",
+        "fromTable": "Luot",
+        "fromColumn": "vehicle_key",
+        "toTable": "Vehicle",
+        "toColumn": "vehicle_key",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Luot_Journey",
+        "fromTable": "Luot",
+        "fromColumn": "journey_key",
+        "toTable": "Journey",
+        "toColumn": "journey_key",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Luot_Collision",
+        "fromTable": "Luot",
+        "fromColumn": "collision_key",
+        "toTable": "Collision",
+        "toColumn": "collision_key",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Luot_Manoeuvre",
+        "fromTable": "Luot",
+        "fromColumn": "manoeuvre_key",
+        "toTable": "Manoeuvre",
+        "toColumn": "manoeuvre_key",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "Luot_Junction",
+        "fromTable": "Luot",
+        "fromColumn": "junction_key",
+        "toTable": "Junction",
+        "toColumn": "junction_key",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ]
+  }
+}
