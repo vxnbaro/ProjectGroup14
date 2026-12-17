@@ -21,7 +21,7 @@ Với file `Vehicle.csv` hiện có, chúng ta sẽ triển khai theo quy trình
 | P03 | Data Cleaning | [Dữ liệu sạch và đối soát](P03.md) | ✅ |
 | P04 | Dimensional Modeling | [Star Schema, bảng fact và bảy chiều](P04.md) | ✅ |
 | P05 | Data Warehouse Implementation | [Schema MySQL, bảng, khóa và ràng buộc](P05.md) | ✅ |
-| P06 | ETL | [Trích xuất, biến đổi, nạp và đối soát](P06.md) | ⏳ |
+| P06 | ETL | [Trích xuất, biến đổi, nạp và đối soát](P06.md) | ✅ |
 | P07 | OLAP | Truy vấn tổng hợp, measures và phân cấp | ⬜ |
 | P08 | Data Visualization | Dashboard Power BI | ⬜ |
 | P09 | Testing & Validation | Kiểm thử và đối soát dữ liệu | ⬜ |
@@ -122,7 +122,7 @@ P04 giới hạn phép đếm ở lượt phương tiện. Muốn bổ sung ch�
 
 # 7. Công việc cần làm ngay
 
-Đã hoàn thành P05 trên MySQL 8.4. P06 đã chạy hai lần trên MySQL tạm. Cần nghiệm thu riêng trên dịch vụ MySQL84 ở cổng 3306 trước khi chuyển sang P07.
+Đã nghiệm thu P06 trên MySQL84 ở cổng 3306. [Báo cáo hai lần nạp](../reports/P06.json) ghi nhận lần hai không thêm dòng nào. P07 chưa triển khai.
 
 ### P00 — Project Initialization
 
@@ -196,7 +196,7 @@ P04 giới hạn phép đếm ở lượt phương tiện. Muốn bổ sung ch�
 - [x] Đối chiếu nguồn, staging và dữ liệu sạch theo từng dòng.
 - [x] Nạp bảy chiều và bảng fact, kiểm tra khôi phục sau gián đoạn.
 - [x] Chạy lại toàn lô trên MySQL tạm, đối chiếu 12 mốc nghiệp vụ.
-- [ ] Nạp hai lần và kiểm chứng độc lập ở cổng 3306, lưu báo cáo P06.
+- [x] Nạp hai lần và kiểm chứng độc lập ở cổng 3306, lưu báo cáo P06.
 
 ---
 

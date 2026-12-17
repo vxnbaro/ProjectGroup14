@@ -5,7 +5,7 @@ from dataclasses import replace
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from etl.pipeline import pipeline, publish
+from etl.pipeline import accept, pipeline, publish
 from etl.load import batch_count, FACT, fact_sql, literal, member_sql
 from test_p06_mysql import fixture
 
@@ -56,6 +56,21 @@ class EtlContract(unittest.TestCase):
             member_sql(1, ("9.9",), ["engine_cc"])
         with self.assertRaises(ValueError):
             fact_sql(("A-1", "1", "-5", "", "", 0))
+
+    def test_accept_rejects_inserts_on_repeat(self):
+        for raw, dim, fact in ((1, 0, 0), (0, 1, 0), (0, 0, 1)):
+            repeat = dict(staging_added=raw, warehouse_added={"year_key": dim, "facts": fact})
+            run = Mock(side_effect=[{}, repeat])
+            with self.subTest(repeat=repeat), self.assertRaisesRegex(SystemExit, "inserted rows"):
+                accept(run)
+            self.assertEqual(run.call_count, 2)
+
+    def test_accept_requires_fresh_matching_audit(self):
+        repeat = dict(mysql="8.4.13", port=3306, staging_added=0, warehouse_added={"facts": 0})
+        run = Mock(side_effect=[repeat, repeat, dict(repeat, port=0)])
+        with self.assertRaisesRegex(SystemExit, "port differs"):
+            accept(run)
+        run.assert_called_with(verify_only=True)
 
     def test_report_retains_initial_and_repeat_runs(self):
         report = Path(self.tmp.name) / "P06.json"

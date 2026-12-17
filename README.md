@@ -96,6 +96,8 @@ Máy phát triển đã có một bảng staging, bảy chiều và một bảng
 
 ## P06 • ETL
 
+Đã nghiệm thu trên MySQL 8.4.13 tại cổng 3306. [Báo cáo P06](reports/P06.json) ghi nhận 1.048.575 lượt, lần nạp thứ hai thêm 0 dòng ở cả chín bảng và 12/12 KPI khớp nguồn.
+
 [Thiết lập tài khoản, chạy hai lần và kiểm tra phục hồi](docs/P06.md) · [Truy vấn nối kho](sql/06_reconcile.sql)
 
-Kiểm tra toàn lô ngoại tuyến bằng `.\.venv\Scripts\python.exe -m etl --dry-run`. Khi đã cấu hình login-path `projectgroup14-etl`, dùng `--load` để nạp vào MySQL84. Chạy lại cùng lô để kiểm tra số dòng thêm bằng 0 rồi chạy `.\.venv\Scripts\python.exe scripts/verify_p06.py`. Báo cáo `P06.json` dành cho máy chủ thật, `P06-sandbox.json` dành cho phiên kiểm thử tạm.
+Kiểm tra toàn lô ngoại tuyến bằng `.\.venv\Scripts\python.exe -m etl --dry-run`. Khi đã cấu hình login-path `projectgroup14-etl`, chạy `.\.venv\Scripts\python.exe -m etl --accept` để nạp hai lần vào MySQL84, kiểm tra lần hai thêm 0 dòng và đối soát trong phiên chỉ đọc. Báo cáo `P06.json` dành cho máy chủ thật, `P06-sandbox.json` dành cho phiên kiểm thử tạm.

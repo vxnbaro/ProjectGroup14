@@ -84,6 +84,7 @@ def execute(verify_only=False):
                 # Keep the named lock through publication so a concurrent rerun
                 # cannot overwrite the history between reading it and replacing it.
                 publish(current)
+            return current
     except (ValueError, RuntimeError, OSError) as exc:
         # Local failure log only. Never overwrite the last successful report.
         with (ROOT / "reports/P06-errors.log").open("a", encoding="utf-8") as log:
@@ -94,6 +95,24 @@ def execute(verify_only=False):
                 issue = "MySQL " + str(exc).split()[1]
             log.write(json.dumps(dict(time=current["started"], phase=current["phase"], error=issue)) + "\n")
         raise SystemExit(f"P06 failed during {current['phase']}: {exc}") from exc
+
+
+def accept(run=execute):
+    """Require a repeat with zero inserts and matching results from three sessions."""
+    print("P06 1/3: load or resume", flush=True)
+    first = run()
+    print("P06 2/3: repeat load", flush=True)
+    repeat = run()
+    if repeat["staging_added"] or any(repeat["warehouse_added"].values()):
+        raise SystemExit("P06 failed: repeat load inserted rows")
+    print("P06 3/3: independent read-only audit", flush=True)
+    audit = run(verify_only=True)
+    for field in ("mysql", "port", "account", "source_sha256", "clean_sha256", "source_rows",
+                  "staging_rows", "joined_rows", "involvement_count", "rejected_rows",
+                  "dimensions", "kpi"):
+        if not first[field] == repeat[field] == audit[field]:
+            raise SystemExit(f"P06 failed: {field} differs between sessions")
+    return first, repeat, audit
 
 
 def publish(current):

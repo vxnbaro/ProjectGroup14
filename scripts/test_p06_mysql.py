@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from etl.mysql import connect
 from etl.snapshot import (FIELDS, FLAGS, HEADER, Snapshot, build_star, join_star,
                           production, reference_cells, require, sha)
-from etl.pipeline import LOCK, pipeline, save_report
+from etl.pipeline import LOCK, accept, pipeline, save_report
 from etl.load import FACT, RAW
 from clean_p03 import normalize, flags
 
@@ -67,10 +67,10 @@ def exercise(source, small):
         options = ["--no-login-paths", "--protocol=MEMORY", f"--shared-memory-base-name={channel}",
                    "--user=pg14_etl", "--skip-password"]
 
-        def run(read_only=False):
+        def run(verify_only=False):
             report = {}
             with connect(options) as db:
-                pipeline(db, source, report, verify_only=read_only)
+                pipeline(db, source, report, verify_only=verify_only)
             return report
 
         if small:
@@ -94,9 +94,7 @@ def exercise(source, small):
             require(admin(f"SELECT COUNT(*) FROM {FACT}") == "0", "partial facts")
             require(admin("SELECT COUNT(*) FROM projectgroup14_dw.Dim_Vehicle") == "1", "partial dimensions")
             print("PASS lock and rollback after simulated interruption", flush=True)
-        first = run()
-        second = run()
-        audit = run(True)
+        first, second, audit = accept(run)
         require(first["warehouse_added"]["facts"] == source.size, "initial load")
         require(first["staging_added"] == (0 if small else source.size), "resume")
         require(not second["staging_added"] and not any(second["warehouse_added"].values()), "rerun")
