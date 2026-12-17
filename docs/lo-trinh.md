@@ -22,7 +22,7 @@ Với file `Vehicle.csv` hiện có, chúng ta sẽ triển khai theo quy trình
 | P04 | Dimensional Modeling | [Star Schema, bảng fact và bảy chiều](P04.md) | ✅ |
 | P05 | Data Warehouse Implementation | [Schema MySQL, bảng, khóa và ràng buộc](P05.md) | ✅ |
 | P06 | ETL | [Trích xuất, biến đổi, nạp và đối soát](P06.md) | ✅ |
-| P07 | OLAP | Truy vấn tổng hợp, measures và phân cấp | ⬜ |
+| P07 | OLAP | [Truy vấn tổng hợp, measures và phân cấp](P07.md) | ✅ |
 | P08 | Data Visualization | Dashboard Power BI | ⬜ |
 | P09 | Testing & Validation | Kiểm thử và đối soát dữ liệu | ⬜ |
 | P10 | Documentation | Báo cáo, slide, hướng dẫn demo | ⬜ |
@@ -122,7 +122,7 @@ P04 giới hạn phép đếm ở lượt phương tiện. Muốn bổ sung ch�
 
 # 7. Công việc cần làm ngay
 
-Đã nghiệm thu P06 trên MySQL84 ở cổng 3306. [Báo cáo hai lần nạp](../reports/P06.json) ghi nhận lần hai không thêm dòng nào. P07 chưa triển khai.
+Đã nghiệm thu P07 trên MySQL84 ở cổng 3306. [Báo cáo đối soát](../reports/P07.json) ghi nhận đủ 12 KPI khớp nguồn. P08 chưa triển khai.
 
 ### P00 — Project Initialization
 
@@ -197,6 +197,14 @@ P04 giới hạn phép đếm ở lượt phương tiện. Muốn bổ sung ch�
 - [x] Nạp bảy chiều và bảng fact, kiểm tra khôi phục sau gián đoạn.
 - [x] Chạy lại toàn lô trên MySQL tạm, đối chiếu 12 mốc nghiệp vụ.
 - [x] Nạp hai lần và kiểm chứng độc lập ở cổng 3306, lưu báo cáo P06.
+
+### P07 — OLAP
+
+[Hướng dẫn phân tích](P07.md) · [SQL](../olap/p07.sql) · [Nghiệm thu](../reports/P07.json)
+
+- [x] Triển khai ROLAP với số lượt, mẫu số, tỷ trọng, xếp hạng và chênh lệch năm.
+- [x] So tổng và tám năm với staging, kiểm tra phân cấp hãng và mẫu xe.
+- [x] Đối soát 12 KPI với CSV trên MySQL thật và thử năm kịch bản lọc.
 
 ---
 

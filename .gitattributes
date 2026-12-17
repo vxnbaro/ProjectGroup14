@@ -2,3 +2,5 @@
 *.md text eol=lf
 *.py text eol=lf
 *.csv -text
+olap/p07.sql text eol=lf
+reports/P07.json text eol=lf

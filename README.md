@@ -101,3 +101,9 @@ Máy phát triển đã có một bảng staging, bảy chiều và một bảng
 [Thiết lập tài khoản, chạy hai lần và kiểm tra phục hồi](docs/P06.md) · [Truy vấn nối kho](sql/06_reconcile.sql)
 
 Kiểm tra toàn lô ngoại tuyến bằng `.\.venv\Scripts\python.exe -m etl --dry-run`. Khi đã cấu hình login-path `projectgroup14-etl`, chạy `.\.venv\Scripts\python.exe -m etl --accept` để nạp hai lần vào MySQL84, kiểm tra lần hai thêm 0 dòng và đối soát trong phiên chỉ đọc. Báo cáo `P06.json` dành cho máy chủ thật, `P06-sandbox.json` dành cho phiên kiểm thử tạm.
+
+## P07 • OLAP
+
+[Hướng dẫn lọc và phân cấp](docs/P07.md) · [Truy vấn ROLAP](olap/p07.sql) · [Kết quả MySQL 3306](reports/P07.json)
+
+Chạy `.\.venv\Scripts\python.exe scripts/verify_p07.py` để so BQ01–BQ12 với `Vehicle.csv`. Trên toàn kho, 24.711 dòng kết quả khớp dữ liệu nguồn, gồm chi tiết từng mẫu xe trong phạm vi hãng.
