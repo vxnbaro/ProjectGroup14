@@ -38,4 +38,4 @@ Kết quả mong đợi gồm ba dòng PASS cho cấu trúc và Git, SHA-256 và
 | etl, olap, powerbi | Dự án tích hợp, mô hình phân tích và báo cáo |
 | docs, reports | Kế hoạch, quyết định và kết quả đối soát |
 
-Xem [lộ trình](docs/lo-trinh.md) và [môi trường, tiêu chí nghiệm thu](docs/P00.md). Bước tiếp theo là P01, xác định nhu cầu nghiệp vụ và định nghĩa chỉ số.
+Xem [lộ trình](docs/lo-trinh.md), [môi trường và tiêu chí nghiệm thu](docs/P00.md) và [12 câu hỏi nghiệp vụ, công thức và số liệu đối soát P01](docs/P01.md). Bước tiếp theo là P02, xác minh nguồn, độ phủ và chất lượng của 24 cột.

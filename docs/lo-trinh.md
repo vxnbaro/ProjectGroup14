@@ -16,7 +16,7 @@ Với file `Vehicle.csv` hiện có, chúng ta sẽ triển khai theo quy trình
 | Giai đoạn | Công việc | Sản phẩm đầu ra | Trạng thái |
 |---|---|---|---|
 | P00 | Khởi tạo dự án | Cấu trúc thư mục, môi trường | ✅ |
-| P01 | Business Understanding | Phân tích yêu cầu nghiệp vụ | ⬜ |
+| P01 | Business Understanding | [Phân tích yêu cầu nghiệp vụ](P01.md) | ✅ |
 | P02 | Data Understanding | Data Dictionary, Data Profiling | 🟡 |
 | P03 | Data Cleaning | Dữ liệu được làm sạch | ⬜ |
 | P04 | Dimensional Modeling | Star Schema, Fact, Dimension | ⬜ |
@@ -122,7 +122,7 @@ Chúng ta cần xác minh điều này trước khi thiết kế Fact Table và 
 
 # 7. Công việc cần làm ngay
 
-Tôi đề xuất bắt đầu với **P00 và P01**, sau đó hoàn thành P02 trước khi thực hiện làm sạch dữ liệu.
+P00 và P01 đã hoàn thành. Tiếp theo, xác minh dữ liệu ở P02 trước khi làm sạch.
 
 ### P00 — Project Initialization
 
@@ -138,12 +138,14 @@ Tôi đề xuất bắt đầu với **P00 và P01**, sau đó hoàn thành P02 
 
 ### P01 — Business Understanding
 
-- [ ] Xác định bài toán.
-- [ ] Xác định mục tiêu.
-- [ ] Xác định đối tượng sử dụng.
-- [ ] Xác định phạm vi.
-- [ ] Xác định câu hỏi nghiệp vụ.
-- [ ] Xác định KPI và công thức tính.
+[Xem yêu cầu và mốc đối soát BQ01–BQ12](P01.md)
+
+- [x] Xác định bài toán.
+- [x] Xác định mục tiêu.
+- [x] Xác định đối tượng sử dụng.
+- [x] Xác định phạm vi.
+- [x] Xác định câu hỏi nghiệp vụ.
+- [x] Xác định KPI và công thức tính.
 
 ### P02 — Data Understanding
 
@@ -159,4 +161,4 @@ Tôi đề xuất bắt đầu với **P00 và P01**, sau đó hoàn thành P02 
 
 ---
 
-**Trước khi chính thức triển khai, bạn có đề bài, rubric chấm điểm hoặc file hướng dẫn đồ án môn Kho dữ liệu của giảng viên không?** Nếu có, hãy gửi cho tôi để thiết kế toàn bộ dự án sát với yêu cầu môn học, tránh làm thừa hoặc thiếu chức năng.
+Khi có rubric của giảng viên, đối chiếu với phạm vi P01 và yêu cầu OLAP trước khi chốt thiết kế.
