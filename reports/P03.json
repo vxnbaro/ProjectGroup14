@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "input_sha256": "703fc2ba735ef5aef655960bcc19786f543ec038c433ab5bd949857a9a6fee23",
+  "output_sha256": "2ed79a451681e636fc42f35cc87883fba7a837adfcd1d978e40c44e54f903b31",
+  "input_rows": 1048575,
+  "kept": 1048575,
+  "removed": 0,
+  "changed_rows": 1048575,
+  "columns": {
+    "ID": {
+      "target": "id",
+      "blank": 0,
+      "marker_to_empty": 0,
+      "integer_conversions": 0
+    },
+    "Age_Band_of_Driver": {
+      "target": "age_band_of_driver",
+      "blank": 0,
+      "marker_to_empty": 0,
+      "integer_conversions": 0
+    },
+    "Age_of_Vehicle": {
+      "target": "age_of_vehicle",
+      "blank": 0,
+      "marker_to_empty": 0,
+      "integer_conversions": 1048575
+    },
+    "Driver_Home_Area_Type": {
+      "target": "driver_home_area_type",
+      "blank": 0,
+      "marker_to_empty": 0,
+      "integer_conversions": 0
+    },
+    "Driver_IMD_Decile": {
+      "target": "driver_imd_decile",
+      "blank": 270659,
+      "marker_to_empty": 0,
+      "integer_conversions": 777916
+    },
+    "Engine_Capacity_.CC.": {
+      "target": "engine_cc",
+      "blank": 94129,
+      "marker_to_empty": 0,
+      "integer_conversions": 954446
+    },
+    "Hit_Object_in_Carriageway": {
+      "target": "hit_object_in_carriageway",
+      "blank": 0,
+      "marker_to_empty": 32,
+      "integer_conversions": 0
+    },
+    "Hit_Object_off_Carriageway": {
+      "target": "hit_object_off_carriageway",
+      "blank": 0,
+      "marker_to_empty": 21,
+      "integer_conversions": 0
+    },
+    "Journey_Purpose_of_Driver": {
+      "target": "journey_purpose_of_driver",
+      "blank": 0,
+      "marker_to_empty": 133520,
+      "integer_conversions": 0
+    },
+    "Junction_Location": {
+      "target": "junction_location",
+      "blank": 0,
+      "marker_to_empty": 0,
+      "integer_conversions": 0
+    },
+    "make": {
+      "target": "make",
+      "blank": 0,
+      "marker_to_empty": 0,
+      "integer_conversions": 0
+    },
+    "model": {
+      "target": "model",
+      "blank": 154415,
+      "marker_to_empty": 0,
+      "integer_conversions": 0
+    },
+    "Propulsion_Code": {
+      "target": "propulsion_code",
+      "blank": 77778,
+      "marker_to_empty": 0,
+      "integer_conversions": 0
+    },
+    "Sex_of_Driver": {
+      "target": "sex_of_driver",
+      "blank": 0,
+      "marker_to_empty": 0,
+      "integer_conversions": 0
+    },
+    "Skidding_and_Overturning": {
+      "target": "skidding_and_overturning",
+      "blank": 0,
+      "marker_to_empty": 38,
+      "integer_conversions": 0
+    },
+    "Towing_and_Articulation": {
+      "target": "towing_and_articulation",
+      "blank": 0,
+      "marker_to_empty": 37,
+      "integer_conversions": 0
+    },
+    "Vehicle_Leaving_Carriageway": {
+      "target": "vehicle_leaving_carriageway",
+      "blank": 0,
+      "marker_to_empty": 39,
+      "integer_conversions": 0
+    },
+    "Vehicle_Location.Restricted_Lane": {
+      "target": "restricted_lane_code",
+      "blank": 205,
+      "marker_to_empty": 0,
+      "integer_conversions": 1048370
+    },
+    "Vehicle_Manoeuvre": {
+      "target": "vehicle_manoeuvre",
+      "blank": 0,
+      "marker_to_empty": 250,
+      "integer_conversions": 0
+    },
+    "Vehicle_Reference": {
+      "target": "vehicle_reference",
+      "blank": 0,
+      "marker_to_empty": 0,
+      "integer_conversions": 0
+    },
+    "Vehicle_Type": {
+      "target": "vehicle_type",
+      "blank": 0,
+      "marker_to_empty": 7,
+      "integer_conversions": 0
+    },
+    "Was_Vehicle_Left_Hand_Drive": {
+      "target": "was_vehicle_left_hand_drive",
+      "blank": 0,
+      "marker_to_empty": 125849,
+      "integer_conversions": 0
+    },
+    "X1st_Point_of_Impact": {
+      "target": "first_point_of_impact",
+      "blank": 0,
+      "marker_to_empty": 1298,
+      "integer_conversions": 0
+    },
+    "Year": {
+      "target": "year",
+      "blank": 0,
+      "marker_to_empty": 0,
+      "integer_conversions": 0
+    }
+  },
+  "flags": {
+    "duplicate_23": 1568,
+    "duplicate_22": 2654,
+    "type_unmapped": 91822,
+    "age_iqr": 102508,
+    "cc_iqr": 126336,
+    "age_over_50": 49587,
+    "cc_over_10000": 22634,
+    "purpose_mixed": 555726,
+    "purpose_unknown": 63947
+  },
+  "by_year": {
+    "2004": 118797,
+    "2005": 112288,
+    "2006": 115017,
+    "2007": 127172,
+    "2008": 122445,
+    "2009": 182321,
+    "2010": 180367,
+    "2011": 90168
+  }
+}
