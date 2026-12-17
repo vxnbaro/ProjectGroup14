@@ -113,3 +113,9 @@ Chạy `.\.venv\Scripts\python.exe scripts/verify_p07.py` để so BQ01–BQ12 v
 [Hướng dẫn ba trang](docs/P08.md) · [Dự án nguồn](powerbi/Traffic.pbip) · [Đối soát DAX](reports/P08.json)
 
 Chạy `.\.venv\Scripts\python.exe scripts/refresh_p08.py` để lấy dữ liệu MySQL, mở `data/processed/P08/Traffic.pbip` và chọn **Refresh**. Giữ báo cáo mở rồi chạy `.\.venv\Scripts\python.exe scripts/verify_p08.py` để đối chiếu 12 KPI với P07.
+
+## P09 • Testing & Validation
+
+[Phạm vi và kết quả kiểm thử](docs/P09.md) · [Kết quả của từng KPI](reports/P09.json)
+
+Giữ Traffic mở sau khi Refresh. Chạy `.\.venv\Scripts\python.exe scripts/test_p09_keys.py` để so lượt theo từng khóa chiều, sau đó chạy `.\.venv\Scripts\python.exe scripts/verify_p09.py` để kiểm tra từ CSV qua MySQL đến DAX. Chương trình dùng năm bộ lọc, so cả tử số, mẫu số và tỷ lệ trước khi làm tròn.

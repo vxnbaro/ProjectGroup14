@@ -115,9 +115,7 @@ def checkpoints(data):
     }
 
 
-def main():
-    cases = source_counts()
-    print("CSV counts ready", flush=True)
+def audit_mysql(cases):
     sql_hash = sha(SQL)
     query = SQL.read_text(encoding="utf-8").strip().removesuffix(";")
     baseline = json.loads((ROOT / "reports/P06.json").read_text(encoding="utf-8"))
@@ -155,6 +153,11 @@ def main():
             print("PASS", name, qty, len(data), flush=True)
         db.run("COMMIT")
     require(sha(SQL) == sql_hash and sha(SOURCE) == SHA, "input changed")
+    return report
+
+
+def main():
+    report = audit_mysql(source_counts())
     save_report(ROOT / "reports/P07.json", report)
     print("PASS P07 MySQL 3306, BQ01-BQ12 against Vehicle.csv")
 

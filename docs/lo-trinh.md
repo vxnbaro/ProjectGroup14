@@ -24,7 +24,7 @@ Với file `Vehicle.csv` hiện có, chúng ta sẽ triển khai theo quy trình
 | P06 | ETL | [Trích xuất, biến đổi, nạp và đối soát](P06.md) | ✅ |
 | P07 | OLAP | [Truy vấn tổng hợp, measures và phân cấp](P07.md) | ✅ |
 | P08 | Data Visualization | [Dashboard Power BI Desktop](P08.md) | ✅ |
-| P09 | Testing & Validation | Kiểm thử và đối soát dữ liệu | ⬜ |
+| P09 | Testing & Validation | [Kiểm thử và đối soát dữ liệu](P09.md) | ✅ |
 | P10 | Documentation | Báo cáo, slide, hướng dẫn demo | ⬜ |
 
 # 3. Kiến trúc hệ thống đề xuất
@@ -122,7 +122,7 @@ P04 giới hạn phép đếm ở lượt phương tiện. Muốn bổ sung ch�
 
 # 7. Công việc cần làm ngay
 
-Đã nghiệm thu P08 trên Power BI Desktop. [Báo cáo DAX](../reports/P08.json) ghi nhận đủ 12 KPI khớp P07. P09 chưa triển khai.
+Đã nghiệm thu P09. [Kết quả toàn tuyến](../reports/P09.json) ghi nhận đủ 12 KPI khớp giữa CSV, MySQL và Power BI Desktop. P10 chưa triển khai.
 
 ### P00 — Project Initialization
 
@@ -213,6 +213,14 @@ P04 giới hạn phép đếm ở lượt phương tiện. Muốn bổ sung ch�
 - [x] Xây ba trang báo cáo, 12 biểu đồ và bảng phân tích, bộ lọc và thẻ tổng.
 - [x] Kiểm tra Refresh từ bản xuất MySQL và thử bộ lọc trên Power BI Desktop.
 - [x] Đối soát 929 nhóm, 12 mốc KPI và năm kịch bản lọc với P07.
+
+### P09 — Testing & Validation
+
+[Kết quả và giải trình](P09.md) · [Chương trình kiểm chứng](../scripts/verify_p09.py) · [Báo cáo](../reports/P09.json)
+
+- [x] Kiểm tra từng dòng từ nguồn đến kho và số lượt theo từng khóa của bảy chiều trên Desktop.
+- [x] So 12 KPI, năm kịch bản lọc và các tổng tỷ trọng trước làm tròn.
+- [x] Chạy kiểm thử hồi quy, lưu bằng chứng và giải thích các mẫu số khác nhau.
 
 ---
 

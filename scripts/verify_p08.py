@@ -25,7 +25,8 @@ def desktop_port():
     return int(ports[0].read_text(encoding="utf-16-le").strip("\ufeff\x00\r\n "))
 
 
-def queries():
+def queries(filters=()):
+    context = "".join(f"{f}," for f in filters)
     for n, axes in enumerate(AXES, 1):
         code = f"BQ{n:02d}"
         measures = ["Va chạm" if n in (8, 9) else "Lượt"]
@@ -41,7 +42,7 @@ def queries():
         if n not in (1, 7):
             axis = axes.split(",")[-1]
             fields += f', "baseN", IGNORE(CALCULATE([{measures[0]}], ALLSELECTED({axis})))'
-        yield f'EVALUATE ADDCOLUMNS(SUMMARIZECOLUMNS({axes},{fields}), "code", "{code}")'
+        yield f'EVALUATE ADDCOLUMNS(SUMMARIZECOLUMNS({axes},{context}{fields}), "code", "{code}")'
     yield """EVALUATE ROW("all",[Tổng lượt],
         "car", CALCULATE([Tổng lượt], Vehicle[Loai]="Car"),
         "2004", CALCULATE([Tổng lượt], 'Year'[Nam]=2004),
@@ -50,14 +51,14 @@ def queries():
         "empty_pct", CALCULATE([BQ03 %], 'Year'[Nam]=1999), "code","filters")"""
 
 
-def read(port):
+def read(port, statements=None):
     command = ["powershell.exe", "-NoProfile", "-File", str(Path(__file__).with_name("read_p08.ps1")),
                "-Port", str(port)]
-    output = subprocess.check_output(command, input=json.dumps(list(queries())).encode())
+    output = subprocess.check_output(command, input=json.dumps(list(queries() if statements is None else statements)).encode())
     return [line.split("\t") for line in output.decode("utf-8-sig").splitlines()]
 
 
-def audit(rows, baseline, reference):
+def compare_groups(rows, reference):
     counts = Counter()
     actual = {}
     filters = None
@@ -81,6 +82,8 @@ def audit(rows, baseline, reference):
         if code != "BQ01":
             idx = 3 if code == "BQ07" else 1
             if observed[idx] is not None:
+                require(base and abs(observed[idx] - Decimal(qty) / base) < Decimal("1e-12"),
+                        f"{key}: unrounded share mismatch")
                 observed[idx] = (observed[idx] * 100).quantize(Decimal("0.01"), ROUND_HALF_UP)
         require(observed == wanted, f"{key}: DAX {observed}, expected {wanted}")
         actual[key] = (observed[2], observed[1], observed[0], None) if code == "BQ07" else (
@@ -88,6 +91,11 @@ def audit(rows, baseline, reference):
             observed[2] if code in RANKED else None)
         counts[code] += 1
     require(actual.keys() == {k for k in reference if k[0].startswith("BQ")}, "missing cells")
+    return actual, counts, filters
+
+
+def audit(rows, baseline, reference):
+    actual, counts, filters = compare_groups(rows, reference)
     require(filters == {k: v["rows"] for k, v in baseline["cases"].items()}, "filter mismatch")
     kpi = checkpoints(actual)
     require(kpi == baseline["kpi"], "P07 mismatch")
