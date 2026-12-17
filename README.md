@@ -1,12 +1,12 @@
 # ProjectGroup14 • Kho dữ liệu giao thông
 
-Dự án CheckData khảo sát phương tiện và người lái trong dữ liệu tai nạn giai đoạn 2004–2011. Đơn vị đếm tạm thời là dòng phương tiện. Chưa có khóa xác nhận số vụ tai nạn riêng biệt.
+Dự án CheckData khảo sát phương tiện và người lái trong dữ liệu tai nạn giai đoạn 2004–2011. [Mô hình chiều P04](docs/P04.md) đếm mỗi dòng nguồn là một lượt phương tiện. Chưa có khóa xác nhận số vụ tai nạn riêng biệt.
 
 ## MySQL
 
-Vùng staging và kho dữ liệu dùng MySQL 8.4. Máy phát triển chạy MySQL84 tại `127.0.0.1:3306`. P00 kiểm tra dịch vụ và phiên bản. Kiểm tra CSV chạy độc lập với MySQL.
+P05 đã tạo `projectgroup14_staging` và `projectgroup14_dw` trên MySQL84 tại `127.0.0.1:3306`. [Kiểm tra bản đã triển khai](sql/04_check.sql) hoặc xem [hướng dẫn tạo mới](docs/P05.md). Kiểm tra CSV chạy độc lập với MySQL.
 
-Khi có tài khoản dự án ở P05, kết nối bằng MySQL Workbench và kiểm tra phiên bản, cổng và tài khoản được xác thực bằng truy vấn chỉ đọc sau.
+Trong MySQL Workbench, kiểm tra phiên bản, cổng và tài khoản đã xác thực bằng truy vấn chỉ đọc sau.
 
 ```sql
 SELECT VERSION() AS server_version, @@port AS server_port, CURRENT_USER() AS authenticated_account;
@@ -52,4 +52,50 @@ Từ thư mục gốc, dùng môi trường P00 với Python 3.12. Chạy lần 
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Chỉ chạy trên bản khớp SHA-256 của P00. Báo cáo lưu thống kê tổng hợp. Nguồn phát hành và độ phủ 2011 chưa xác minh. Chưa thực hiện P03.
+Chỉ chạy trên bản khớp SHA-256 của P00. Báo cáo lưu thống kê tổng hợp. Nguồn phát hành và độ phủ 2011 chưa xác minh.
+
+## P03 • Làm sạch có thể đối soát
+
+[Quy tắc và kết quả](docs/P03.md) · [Báo cáo theo cột và năm](reports/P03.json)
+
+Chạy lần lượt từ thư mục gốc với môi trường P00, Vehicle.csv và reports/P02.json. Cần đủ RAM để đếm nhóm trùng trên toàn lô và dung lượng cho tệp tạm khoảng 291 MB.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/clean_p03.py
+.\.venv\Scripts\python.exe scripts/verify_p03.py
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Tệp `data/processed/Vehicle_clean.csv` chỉ lưu cục bộ. Kiểm chứng so từng trường với bản gốc, đối chiếu lý do thiếu, cờ chất lượng và 12 KPI. Đọc CSV với `dtype=str, na_filter=False` để bảo toàn None.
+
+## P04 • Mô hình chiều
+
+[Sơ đồ, khóa và cách tính BQ01–BQ12](docs/P04.md) · [Kết quả kiểm chứng](reports/P04.json)
+
+Sơ đồ hình sao gồm `Fact_Vehicle_Involvement` và bảy bảng chiều. Sau P03, chạy từ thư mục gốc với CSV sạch và các báo cáo P02–P04. Chương trình dựng và nối các bảng trong RAM, không cần kết nối MySQL.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/verify_p04.py
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Kết quả mong đợi gồm 1.048.575 lượt sau khi nối, khớp cả 35 cột P03 và 12 mốc P01. Lệnh mặc định kiểm tra báo cáo đã lưu. Để tạo lại `reports/P04.json` sau khi đối soát, chạy `.\.venv\Scripts\python.exe scripts/verify_p04.py --write-report`.
+
+## P05 • Triển khai MySQL
+
+[Thiết kế vật lý và cách chạy SQL](docs/P05.md) · [Báo cáo kiểm thử](reports/P05.json)
+
+Máy phát triển đã có một bảng staging, bảy chiều và một bảng fact. Chạy [04_check.sql](sql/04_check.sql) trong Workbench để kiểm tra. Trước P06, mỗi chiều có một hàng khóa 0, staging và fact đều trống.
+
+Để thử lại từ đầu, chạy các lệnh sau trên Windows với MySQL Server 8.4 đã cài. Chương trình kiểm chứng tạo phiên MySQL tạm riêng, giữ nguyên dịch vụ ở cổng 3306.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/verify_p05.py
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+## P06 • ETL
+
+[Thiết lập tài khoản, chạy hai lần và kiểm tra phục hồi](docs/P06.md) · [Truy vấn nối kho](sql/06_reconcile.sql)
+
+Kiểm tra toàn lô ngoại tuyến bằng `.\.venv\Scripts\python.exe -m etl --dry-run`. Khi đã cấu hình login-path `projectgroup14-etl`, dùng `--load` để nạp vào MySQL84. Chạy lại cùng lô để kiểm tra số dòng thêm bằng 0 rồi chạy `.\.venv\Scripts\python.exe scripts/verify_p06.py`. Báo cáo `P06.json` dành cho máy chủ thật, `P06-sandbox.json` dành cho phiên kiểm thử tạm.

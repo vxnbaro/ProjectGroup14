@@ -18,10 +18,10 @@ Với file `Vehicle.csv` hiện có, chúng ta sẽ triển khai theo quy trình
 | P00 | Khởi tạo dự án | Cấu trúc thư mục, môi trường | ✅ |
 | P01 | Business Understanding | [Phân tích yêu cầu nghiệp vụ](P01.md) | ✅ |
 | P02 | Data Understanding | [Từ điển, profiling và giới hạn nguồn](P02.md) | ✅ |
-| P03 | Data Cleaning | Dữ liệu được làm sạch | ⬜ |
-| P04 | Dimensional Modeling | Star Schema, Fact, Dimension | ⬜ |
-| P05 | Data Warehouse Implementation | Database, bảng, khóa, ràng buộc | ⬜ |
-| P06 | ETL | Quy trình trích xuất, biến đổi và nạp dữ liệu | ⬜ |
+| P03 | Data Cleaning | [Dữ liệu sạch và đối soát](P03.md) | ✅ |
+| P04 | Dimensional Modeling | [Star Schema, bảng fact và bảy chiều](P04.md) | ✅ |
+| P05 | Data Warehouse Implementation | [Schema MySQL, bảng, khóa và ràng buộc](P05.md) | ✅ |
+| P06 | ETL | [Trích xuất, biến đổi, nạp và đối soát](P06.md) | ⏳ |
 | P07 | OLAP | Truy vấn tổng hợp, measures và phân cấp | ⬜ |
 | P08 | Data Visualization | Dashboard Power BI | ⬜ |
 | P09 | Testing & Validation | Kiểm thử và đối soát dữ liệu | ⬜ |
@@ -74,7 +74,7 @@ Nhóm dùng MySQL cho vùng staging và kho dữ liệu. Python cho ETL và ROLA
 | BQ11 | Mục đích chuyến đi phân bố như thế nào theo nhóm tuổi? |
 | BQ12 | Vị trí tại nút giao có liên hệ như thế nào với thao tác lái xe? |
 
-# 5. Mô hình Star Schema dự kiến
+# 5. Mô hình Star Schema tại P04
 
 ```mermaid
 flowchart TD
@@ -89,18 +89,18 @@ flowchart TD
 
 | Bảng | Chức năng |
 |---|---|
-| Fact_Vehicle_Involvement | Lưu sự kiện phương tiện liên quan đến tai nạn |
+| Fact_Vehicle_Involvement | Một lượt phương tiện theo lô và ID, gồm tuổi xe tại lần ghi nhận |
 | Dim_Year | Năm |
 | Dim_Driver | Đặc điểm tài xế |
 | Dim_Vehicle | Đặc điểm phương tiện |
 | Dim_Journey | Mục đích chuyến đi |
 | Dim_Collision | Đặc điểm va chạm |
 | Dim_Manoeuvre | Thao tác điều khiển phương tiện |
-| Dim_Junction | Vị trí tại nút giao |
+| Dim_Junction | Vị trí tại nút giao và mã làn hạn chế |
 
-Đây là thiết kế sơ bộ, sẽ được chuẩn hóa và kiểm chứng tại P04.
+Xem [sơ đồ khóa, thành viên chưa biết và phép tổng hợp](P04.md). Sau khi nối bảy chiều, [kiểm chứng P04](../reports/P04.json) ghi nhận đủ 1.048.575 lượt và khớp 12 mốc nghiệp vụ.
 
-# 6. Những hạn chế cần giải quyết trước
+# 6. Giới hạn khi phân tích
 
 Dữ liệu hiện tại có một số giới hạn quan trọng.
 
@@ -118,11 +118,11 @@ Dữ liệu hiện tại có một số giới hạn quan trọng.
 
 **Đặc biệt:** 1.048.575 bản ghi chưa thể được hiểu là 1.048.575 vụ tai nạn. Một vụ tai nạn có thể liên quan đến nhiều phương tiện.
 
-Chúng ta cần xác minh điều này trước khi thiết kế Fact Table và các chỉ số thống kê.
+P04 giới hạn phép đếm ở lượt phương tiện. Muốn bổ sung chỉ số theo vụ, cần xác minh khóa vụ và quan hệ với từng lượt.
 
 # 7. Công việc cần làm ngay
 
-Đã hoàn thành khảo sát P02. Các giới hạn nguồn được ghi trong báo cáo. P03 chưa triển khai.
+Đã hoàn thành P05 trên MySQL 8.4. P06 đã chạy hai lần trên MySQL tạm. Cần nghiệm thu riêng trên dịch vụ MySQL84 ở cổng 3306 trước khi chuyển sang P07.
 
 ### P00 — Project Initialization
 
@@ -161,6 +161,43 @@ Chúng ta cần xác minh điều này trước khi thiết kế Fact Table và 
 - [x] Xác định Grain của dữ liệu.
 - [x] Xây dựng báo cáo chất lượng dữ liệu.
 
+### P03 — Data Cleaning
+
+[Quy tắc và nghiệm thu](P03.md) · [Báo cáo](../reports/P03.json)
+
+- [x] Chuẩn hóa tên cột, số nguyên và lý do thiếu.
+- [x] Gắn cờ trùng, ngoại lệ, loại xe chưa ánh xạ và mục đích chưa rõ.
+- [x] Xuất tệp sạch cục bộ và thống kê tác động theo quy tắc.
+- [x] Đối soát nguồn, số dòng giữ và loại, từng trường, 12 KPI và khả năng chạy lại.
+
+### P04 — Dimensional Modeling
+
+[Mô hình và nghiệm thu](P04.md) · [Báo cáo](../reports/P04.json)
+
+- [x] Chốt grain một lượt phương tiện và khóa ghép theo lô nguồn, ID.
+- [x] Mô tả bảy chiều, khóa chính, khóa ngoại, quan hệ và thành viên chưa biết.
+- [x] Ánh xạ đủ 35 trường P03 và quy định cách tổng hợp cho BQ01–BQ12.
+- [x] Kiểm chứng quan hệ, số lượt và các mốc P01 sau khi nối trên toàn lô.
+
+### P05 — Data Warehouse Implementation
+
+[Hướng dẫn triển khai](P05.md) · [Kiểm tra chỉ đọc](../sql/04_check.sql) · [Báo cáo](../reports/P05.json)
+
+- [x] Xác minh kết nối Workbench, phiên bản, tài khoản và quyền tạo schema.
+- [x] Tạo hai schema từ đầu, một bảng staging, bảy bảng chiều và một bảng fact.
+- [x] Đặt khóa, chỉ mục và ràng buộc, gồm tính duy nhất của tổ hợp có NULL.
+- [x] Khởi tạo bảy thành viên chưa biết và thử chạy lại.
+- [x] Thử dữ liệu hợp lệ, 54 ca sai và đối chiếu trạng thái sau hoàn tác.
+
+### P06 — ETL
+
+[Hướng dẫn vận hành](P06.md) · [Tài khoản ETL](../sql/05_etl_account.sql)
+
+- [x] Đối chiếu nguồn, staging và dữ liệu sạch theo từng dòng.
+- [x] Nạp bảy chiều và bảng fact, kiểm tra khôi phục sau gián đoạn.
+- [x] Chạy lại toàn lô trên MySQL tạm, đối chiếu 12 mốc nghiệp vụ.
+- [ ] Nạp hai lần và kiểm chứng độc lập ở cổng 3306, lưu báo cáo P06.
+
 ---
 
-Khi có rubric của giảng viên, đối chiếu với phạm vi P01 và yêu cầu OLAP trước khi chốt thiết kế.
+Khi có rubric của giảng viên, đối chiếu với phạm vi P01, thiết kế P04 và yêu cầu OLAP.
